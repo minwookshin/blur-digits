@@ -1,0 +1,28 @@
+{
+  "name": "@minwookshin/blur-digits",
+  "version": "0.1.0",
+  "description": "Rolling numbers with directional motion blur for the web.",
+  "type": "module",
+  "main": "./blur-digits.js",
+  "types": "./blur-digits.d.ts",
+  "exports": {
+    ".": {
+      "types": "./blur-digits.d.ts",
+      "import": "./blur-digits.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "blur-digits.js",
+    "blur-digits.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test test/motion.mjs"
+  },
+  "author": "Minwook Shin",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/minwookshin/blur-digits.git"
+  }
+}
