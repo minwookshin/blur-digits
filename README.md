@@ -7,7 +7,7 @@ Rolling numbers with directional motion blur. A dependency-free JavaScript compo
 ## Install
 
 ```sh
-npm install github:minwookshin/blur-digits#v0.1.1
+npm install @minwookshin/blur-digits
 ```
 
 [Documentation and examples](https://www.minwookshin.com/work/blur-digits) · [MIT license](LICENSE)
