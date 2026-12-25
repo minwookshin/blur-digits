@@ -29,15 +29,16 @@ export function blurDigits(element, {locale='en-US', format={}, duration=780, bl
     const core=svg('feGaussianBlur',{in:'SourceGraphic',result:'core'})
     const streak=svg('feGaussianBlur',{in:'SourceGraphic'})
     const shift=svg('feOffset')
-    filter.append(core,streak,shift,svg('feComposite',{in2:'core',operator:'arithmetic',k2:.68,k3:.42}))
+    const mix=svg('feComposite',{in2:'core',operator:'arithmetic',k2:.68,k3:.42})
+    filter.append(core,streak,shift,mix)
     defs.append(filter)
-    el.style.maskImage='linear-gradient(transparent,black 26%,black 74%,transparent)'
+    el.style.maskImage='linear-gradient(transparent,black 18%,black 82%,transparent)'
     const faces=Array.from({length:3},()=>{
       const face=span('grid-area:1 / 1;text-align:center')
       el.append(face)
       return face
     })
-    return {el,id,filter,core,streak,shift,faces,x:n,v:0,target:n,active:false}
+    return {el,id,filter,core,streak,shift,mix,faces,x:n,v:0,target:n,active:false}
   }
   const mod=n=>((n%10)+10)%10
   const smooth=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
@@ -66,11 +67,16 @@ export function blurDigits(element, {locale='en-US', format={}, duration=780, bl
       face.style.transform=a===0?'none':
         `perspective(2.8em) translateY(${w.travel*Math.sin(offset*1.15)}em) rotateX(${-offset*77}deg) scaleX(${1-.06*a})`
     })
-    const b=w.blur*exposure(w,now)
+    const strength=exposure(w,now)
+    const b=w.blur*strength
     if(b<.06){w.el.style.filter='';return}
-    w.core.setAttribute('stdDeviation',b*.21+' '+b*.59)
-    w.streak.setAttribute('stdDeviation',b*.29+' '+b*1.35)
-    w.shift.setAttribute('dy',-Math.sign(w.v)*b*1.32)
+    // Preserve the original fade while stretching fast strokes vertically.
+    w.mix.setAttribute('k2',.68+.24*strength)
+    const stretch=1+1.60*strength
+    w.core.setAttribute('stdDeviation',b*(.21+.08*strength)+' '+b*.59*stretch)
+    w.streak.setAttribute('stdDeviation',b*.29+' '+b*1.35*stretch)
+    w.shift.setAttribute('dy',-Math.sign(w.v)*b*1.32*(1+.68*strength))
+    w.mix.setAttribute('k3',.42+1.05*strength)
     w.el.style.filter='url("#'+w.id+'")'
   }
   function settle(w){

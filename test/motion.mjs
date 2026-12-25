@@ -49,7 +49,7 @@ console.log('PASS upward/downward coast, tap, shuffle')
 const stepFrame=dt=>{clock+=dt;queue.splice(0).forEach(fn=>fn())}
 const wheel=()=>host.children[1].children.at(-1)
 const blurred=()=>!!wheel().style.filter
-const level=()=>blurred()?parseFloat(host.children[2].children.at(-1).children[0].attrs.stdDeviation)/.21:0
+const level=()=>blurred()?Number(host.children[2].children.at(-1).children[0].attrs.stdDeviation.split(' ')[1]):0
 const phase=()=>wheel().children[1].style.transform
 for(const sweep of [false,true]){
  update(3,{duration:0});update(7,{sweep})
@@ -62,7 +62,7 @@ for(const sweep of [false,true]){
   if(i===225){assert(!blurred());assert.notEqual(phase(),'none')}
  }
  console.log({sweep,strong,clear,peak,final:read()})
- assert.equal(read(),'7');assert(clear<=225&&peak>25)
+ assert.equal(read(),'7');assert(clear<=225 && Math.abs(peak-26*.59*2.6)<.05)
 }
 for(const sign of [1,-1]){
  update(78,{duration:0})
@@ -75,3 +75,17 @@ for(const sign of [1,-1]){
 }
 update(3,{duration:0});update(7,{sweep:true,previewScale:4,duration:3120})
 stepFrame(360);assert(blurred());stepFrame(540);assert(!blurred());assert.notEqual(phase(),'none');run(2300);assert.equal(read(),'7')
+
+for (const sign of [1,-1]) {
+  update(5,{duration:0})
+  update(5+sign*4)
+  stepFrame(60)
+  const [,streak,shift,mix]=host.children[2].children.at(-1).children
+  assert.equal(Math.sign(+shift.attrs.dy),-sign)
+  assert(Math.abs(Number(streak.attrs.stdDeviation.split(' ')[1])-26*1.35*2.6)<.1)
+  assert(+mix.attrs.k3>1.46)
+  stepFrame(165)
+  assert(!blurred())
+  run(650)
+  assert.equal(read(),String(5+sign*4))
+}

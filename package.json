@@ -1,6 +1,6 @@
 {
   "name": "@minwookshin/blur-digits",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Rolling numbers with directional motion blur for the web.",
   "type": "module",
   "main": "./blur-digits.js",
@@ -24,5 +24,12 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/minwookshin/blur-digits.git"
+  },
+  "homepage": "https://www.minwookshin.com/work/blur-digits",
+  "bugs": {
+    "url": "https://github.com/minwookshin/blur-digits/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
