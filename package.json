@@ -1,7 +1,7 @@
 {
   "name": "@minwookshin/blur-digits",
-  "version": "0.1.1",
-  "description": "Rolling numbers with directional motion blur for the web.",
+  "version": "0.2.0",
+  "description": "Rolling numbers with directional motion blur for JavaScript, React, Vue and Svelte.",
   "type": "module",
   "main": "./blur-digits.js",
   "types": "./blur-digits.d.ts",
@@ -9,15 +9,34 @@
     ".": {
       "types": "./blur-digits.d.ts",
       "import": "./blur-digits.js"
+    },
+    "./react": {
+      "types": "./react.d.ts",
+      "import": "./react.js"
+    },
+    "./vue": {
+      "types": "./vue.d.ts",
+      "import": "./vue.js"
+    },
+    "./svelte": {
+      "types": "./svelte.d.ts",
+      "import": "./svelte.js"
     }
   },
   "sideEffects": false,
   "files": [
     "blur-digits.js",
-    "blur-digits.d.ts"
+    "blur-digits.d.ts",
+    "binding.js",
+    "react.js",
+    "react.d.ts",
+    "vue.js",
+    "vue.d.ts",
+    "svelte.js",
+    "svelte.d.ts"
   ],
   "scripts": {
-    "test": "node --test test/motion.mjs"
+    "test": "node --test test/*.mjs"
   },
   "author": "Minwook Shin",
   "license": "MIT",
@@ -31,5 +50,35 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "keywords": [
+    "animation",
+    "number-animation",
+    "counter",
+    "motion-blur",
+    "javascript",
+    "typescript",
+    "react",
+    "vue",
+    "svelte"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "vue": "^3.2.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vue": "^3.5.0",
+    "svelte": "^5.0.0"
   }
 }
