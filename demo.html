@@ -6,10 +6,8 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#171717;font:500 15px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-main{width:min(92%,720px);min-height:100svh;margin:auto;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,6vh,64px) 0}
-header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-footer,header a{color:#818181;font-size:13px}
-a{color:inherit;text-underline-offset:3px;text-decoration-color:#ccc}
+main{width:min(92%,720px);min-height:100svh;margin:auto;display:flex;flex-direction:column;justify-content:center;padding:12px 0}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button{border:0;border-radius:28px;background:transparent;padding:10px clamp(8px,2vw,18px);transition:background .18s,transform .18s;color:#777;user-select:none;-webkit-touch-callout:none}
 button:hover,button[aria-pressed=true]{background:#f5f5f4;color:#111}
@@ -17,12 +15,12 @@ button:active{transform:scale(.94)}
 button:disabled{opacity:.3}
 nav,.row{justify-content:center}
 nav{margin:16px 0;gap:0;font-size:14px}
-section{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:390px;gap:24px}
+section{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;height:clamp(310px,56vh,460px);gap:24px}
 [hidden]{display:none}
-.caption{color:#777;font-weight:400}
+
 .value{font-size:clamp(40px,12vw,94px);letter-spacing:-.05em;line-height:1.14;height:1.34em;display:grid;place-content:center}
 #shares{width:2em;font-size:clamp(75px,17vw,118px)}
-#price{font-size:clamp(52px,17vw,110px)}
+#price{font-size:clamp(52px,19vw,118px);border-radius:0;color:inherit;padding:0;background:none;min-width:80%}
 #send,#receive{font-size:clamp(36px,12vw,68px)}
 .round{display:grid;place-items:center;width:50px;height:50px;padding:0;background:#f6f6f5;color:#333;touch-action:none}
 .round:active{background:#171717;color:white}
@@ -33,105 +31,111 @@ section{width:100%;display:flex;flex-direction:column;align-items:center;justify
 #market.loss #change{background:#fff0ef;color:#ce4d46}
 #graph{width:min(95%,450px);height:100px;overflow:visible;color:#078558}
 #market.loss #graph{color:#ce4d46}
-.ruler{position:relative;width:min(92%,455px);height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 8px}
-.ruler span{width:2px;border-radius:3px;background:#ddd;transition:height .12s}
-.ruler i{position:absolute;width:4px;height:34px;border-radius:4px;background:#151515;transform:translateX(-50%);box-shadow:0 0 0 2px white}
-input{appearance:none;opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y}
-input::-webkit-slider-thumb{appearance:none;width:16px}
-input::-moz-range-thumb{border:0;width:16px}
-.ruler:has(:focus-visible){outline:2px solid #555}
-@media(max-width:440px){nav{font-size:13px}.row{gap:4px}footer{font-size:12px}}
-@media(prefers-reduced-motion:no-preference){section{animation:enter .25s ease-out}@keyframes enter{from{transform:translateY(4px);opacity:0}}}
+input{--fill:25%;appearance:none;background:transparent;width:min(88%,450px);height:48px;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-runnable-track{height:7px;border-radius:10px;background:linear-gradient(to right,#007aff var(--fill),#e5e5ea var(--fill))}
+input::-moz-range-track{height:7px;border-radius:10px;background:#e5e5ea}
+input::-moz-range-progress{height:7px;border-radius:10px;background:#007aff}
+input::-webkit-slider-thumb{appearance:none;width:46px;height:29px;border-radius:18px;margin-top:-11px;background:white;box-shadow:0 2px 7px #0002,0 0 0 1px #00000008;transition:transform .16s}
+input::-moz-range-thumb{width:46px;height:29px;border-radius:18px;border:0;background:white;box-shadow:0 2px 7px #0002,0 0 0 1px #00000008}
+input:active::-webkit-slider-thumb{transform:scale(1.12)}
+.round[data-held]{background:#171717;color:white;transform:scale(.92)}
+@media(max-width:440px){nav{font-size:13px}.row{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <main>
-<header>Blur Digits<a href="https://www.minwookshin.com/work/blur-digits">Documentation</a></header>
 <div>
-<section>
-  <div class="caption">SpaceX shares</div>
+<section><button class="value" id="price" aria-label="Change number format"></button></section>
+<section hidden>
   <div class="row"><button class="round" data-sign="-1" aria-label="Remove one share"></button><span class="value" id="shares"></span><button class="round" data-sign="1" aria-label="Add one share"></button></div>
-  <div class="row" id="presets"><button>1</button><button>5</button><button>7</button><button>Max</button></div>
 </section>
 <section hidden>
   <button id="market" aria-label="Show next share price">
-    <span class="caption">Share price</span><span class="value" id="quote"></span>
+    <span class="value" id="quote"></span>
     <span id="change"><span id="direction">↑</span><span id="return"></span></span>
     <svg id="graph" viewBox="0 0 440 100" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="440" r="4" fill="currentColor"/></svg>
   </button>
 </section>
 <section hidden>
-  <span class="caption">USD</span><span class="value" id="send"></span>
-  <div class="ruler"><i></i><input aria-label="Amount in USD" id="amount" type="range" min="10" max="2000" step="10" value="500"></div>
-  <span class="value" id="receive"></span><span class="caption">KRW</span>
+  <span class="value" id="send"></span>
+  <input aria-label="Amount in USD" id="amount" type="range" min="10" max="2000" step="10" value="500">
+  <span class="value" id="receive"></span>
 </section>
-<section hidden>
-  <span class="value" id="price"></span>
-  <div class="row"><button class="round" data-sign="-1" aria-label="Decrease"></button>
-  <button class="round" id="shuffle" aria-label="Shuffle"><svg viewBox="0 0 20 20"><path d="M3 5h1.5c4.5 0 6.5 10 11 10H17m-2.5-2.5L17 15l-2.5 2.5M3 15h1.5c1.6 0 2.7-1.2 3.9-2.9M11.6 7.9C12.8 6.2 14 5 15.5 5H17m-2.5-2.5L17 5l-2.5 2.5"/></svg></button>
-  <button class="round" data-sign="1" aria-label="Increase"></button></div>
-</section>
-<nav aria-label="Examples"><button aria-pressed="true">Shares</button><button>Price</button><button>Exchange</button><button>Shuffle</button></nav>
+<nav aria-label="Examples"><button aria-pressed="true">Formats</button><button>Shares</button><button>Price</button><button>Exchange</button></nav>
 </div>
-<footer><span>Simulated data</span><span>Minwook Shin</span></footer>
 </main>
 <script type="module">
 import { blurDigits } from './blur-digits.js'
 const $ = id => document.getElementById(id)
 const usd = {style:'currency',currency:'USD'}
 const show = (id, format, blur) => blurDigits($(id), {format, blur})
-const shares = show('shares',{},26), price = show('price',usd,26)
+const shares = show('shares',{},26)
 const quote = show('quote',usd,18), change = show('return',{style:'percent',minimumFractionDigits:2},9)
 const send = show('send',usd,12), receive = show('receive',{...usd,currency:'KRW'},12)
 const panels = [...document.querySelectorAll('section')]
 const nav = [...document.querySelectorAll('nav button')]
-let release
-function stop(){release?.();release=null}
-window.addEventListener('blur',stop)
-document.addEventListener('visibilitychange',stop)
-function stepper(panel,update,initial,step,max){
-  const controls = [...panel.querySelectorAll('[data-sign]')]
-  const presets = [...panel.querySelectorAll('#presets button')]
-  function reflect(n){
-    controls[0].disabled=n<=0
-    controls[1].disabled=n>=max
-    presets.forEach((button,i)=>button.setAttribute('aria-pressed',n===[1,5,7,max][i]))
-  }
-  function set(n){stop();update(n,{sweep:step!==1});reflect(n)}
-  presets.forEach((button,i)=>button.onclick=()=>set([1,5,7,max][i]))
-  for (const button of controls){
-    const sign=Number(button.dataset.sign)
-    button.innerHTML='<svg viewBox="0 0 20 20"><path d="M4 10h12'+(sign===1?'M10 4v12':'')+'"/></svg>'
-    function begin(){stop();release=update.hold(sign,{step,max,onChange:reflect})}
-    button.onpointerdown=e=>{
-      if(e.button||!e.isPrimary)return
-      button.setPointerCapture(e.pointerId);begin()
-    }
-    button.onlostpointercapture=button.onpointerup=button.onpointercancel=stop
-    button.oncontextmenu=e=>e.preventDefault()
-    button.onclick=e=>{if(!e.detail){begin();stop()}}
-  }
-  set(initial)
-  return set
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const formats = [usd,{style:'percent',minimumFractionDigits:2},{}]
+const units = [100,10000,1]
+let mode = 0, digits = 24863, release
+function display(i, n) {
+  const update = show('price',formats[i],26)
+  update((digits % (i===1 ? 10000 : 100000))/units[i])
+  update(n / units[i], {sweep:true})
+  mode=i
+  digits=n
 }
-const setShares=stepper(panels[0],shares,3,1,27)
-const setPrice=stepper(panels[3],price,248.63,.01,999.99)
-$('shuffle').onclick=()=>setPrice((10000+Math.floor(Math.random()*90000))/100)
+$('price').onclick=()=>{
+  const next=(mode+1)%3
+  display(next,1000+Math.floor(Math.random()*(next===1?9000:99000)))
+}
+const controls=[...panels[1].querySelectorAll('button')]
+function stop(){
+  release?.()
+  release=null
+  for(const button of controls)button.removeAttribute('data-held')
+}
+function begin(sign){
+  stop()
+  controls[sign===1?1:0].setAttribute('data-held','')
+  release=shares.hold(sign,{step:1,max:99,onChange(n){
+    controls[0].disabled=n===0
+    controls[1].disabled=n===99
+  }})
+}
+shares(3)
+for(const button of controls){
+  const sign=+button.dataset.sign
+  button.innerHTML='<svg viewBox="0 0 20 20"><path d="M4 10h12'+(sign===1?'M10 4v12':'')+'"/></svg>'
+  button.onpointerdown=e=>{
+    if(e.button||!e.isPrimary)return
+    button.setPointerCapture(e.pointerId)
+    begin(sign)
+  }
+  button.onpointerup=button.onpointercancel=button.onlostpointercapture=stop
+  button.oncontextmenu=e=>e.preventDefault()
+  button.onclick=e=>{if(!e.detail){begin(sign);stop()}}
+}
 const quotes=[184.99,190.62,176.27,187.54]
+const curves=[[71,63,40,52,26,36,19],[83,55,66,38,24,41,9],[13,39,25,58,75,53,89],[80,75,34,53,63,28,18]]
 let index=0,line,frame
 function tick(i){
   const value=quotes[i],delta=value/180.51-1
   quote(value);change(Math.abs(delta))
   $('direction').textContent=delta<0?'↓':'↑'
   $('market').classList.toggle('loss',delta<0)
-  const target=Array.from({length:111},(_,j)=>{
-    const t=j/110
-    return 50-1000*delta*(t-.5)+8*Math.sin(16*t+i*3)+4*Math.sin(52*t+i)+2*Math.sin(224*t)
-  })
+  const target=curves[i]
   const start=performance.now(),previous=line||target
   cancelAnimationFrame(frame)
   function draw(time){
     const u=matchMedia('(prefers-reduced-motion:reduce)').matches?1:Math.min(1,(time-start)/480)
     line=target.map((y,j)=>y+(previous[j]-y)*(1-u)**3)
-    $('graph').firstElementChild.setAttribute('d',line.map((y,j)=>(j?'L':'M')+j*4+' '+y).join(' '))
+    const dx=440/(line.length-1)
+    let path='M0 '+line[0]
+    for(let j=1;j<line.length;j++){
+      const x=j*dx
+      path+=' C'+(x-.61*dx)+' '+line[j-1]+' '+(x-.39*dx)+' '+line[j]+' '+x+' '+line[j]
+    }
+    $('graph').firstElementChild.setAttribute('d',path)
     $('graph').lastElementChild.setAttribute('cy',line.at(-1))
     if(u<1)frame=requestAnimationFrame(draw)
   }
@@ -139,35 +143,64 @@ function tick(i){
 }
 tick(0)
 $('market').onclick=()=>tick(index=(index+1)%quotes.length)
-const amount=$('amount'),marker=amount.previousElementSibling
-const ticks=Array.from({length:51},()=>marker.parentElement.insertBefore(document.createElement('span'),marker))
+const amount=$('amount')
 function convert(){
   const n=+amount.value,u=(n-10)/1990
   amount.setAttribute('aria-valuetext',n+' dollars')
+  amount.style.setProperty('--fill','calc('+u*100+'% + '+(23-u*46)+'px)')
   send(n,{duration:220});receive(n*1378.5,{duration:220})
-  marker.style.left='calc('+u*100+'% + '+(8-u*16)+'px)'
-  ticks.forEach((t,i)=>{
-    t.style.height=((i%5?10:18)+9*Math.max(0,1-Math.abs(i-u*50)/3))+'px'
-    t.style.background=i<=u*50?'#777':'#ddd'
-  })
 }
-amount.oninput=convert;convert()
-let timer
-function cancelPreview(){clearTimeout(timer)}
+amount.oninput=convert
+convert()
+let timers=[],dragFrame
+function cancelPreview(){
+  timers.forEach(clearTimeout)
+  timers=[]
+  cancelAnimationFrame(dragFrame)
+  stop()
+}
+function after(delay,fn){timers.push(setTimeout(fn,delay))}
+function drag(target){
+  const start=performance.now(),from=+amount.value
+  function slide(now){
+    const t=Math.min(1,(now-start)/760)
+    amount.value=from+(target-from)*t*t*(3-2*t)
+    convert()
+    if(t<1)dragFrame=requestAnimationFrame(slide)
+  }
+  dragFrame=requestAnimationFrame(slide)
+}
+function select(i){
+  cancelPreview()
+  nav.forEach((b,j)=>{panels[j].hidden=i!==j;b.setAttribute('aria-pressed',i===j)})
+  if(i===0){
+    digits=24863
+    display(0,26897)
+  }
+  if(reduced.matches)return
+  if(i===0){
+    after(920,()=>display(1,1284))
+    after(1950,()=>display(2,12784))
+  }
+  if(i===1){
+    shares(3,{duration:0})
+    controls.forEach(button=>button.disabled=false)
+    after(350,()=>begin(1));after(1160,stop)
+    after(1770,()=>begin(-1));after(2450,stop)
+  }
+  if(i===2){
+    index=0;tick(index)
+    for(const time of [330,1450,2530])after(time,()=>$('market').click())
+  }
+  if(i===3){
+    after(320,()=>drag(1540));after(1650,()=>drag(260))
+  }
+}
+window.addEventListener('blur',cancelPreview)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelPreview()})
 document.addEventListener('pointerdown',cancelPreview,true)
 document.addEventListener('keydown',cancelPreview,true)
-function preview(i){
-  stop();cancelPreview()
-  nav.forEach((b,j)=>{panels[j].hidden=i!==j;b.setAttribute('aria-pressed',i===j)})
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
-  timer=setTimeout(()=>{
-    if(i===0)setShares(7)
-    if(i===1)$('market').click()
-    if(i===2){amount.value=amount.value==='500'?'940':'500';convert()}
-    if(i===3)$('shuffle').click()
-  },550)
-}
-nav.forEach((b,i)=>b.onclick=()=>preview(i))
-preview(0)
+nav.forEach((b,i)=>b.onclick=()=>select(i))
+select(0)
 </script>
 </html>

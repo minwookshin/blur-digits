@@ -2,7 +2,7 @@
 
 Rolling numbers with directional motion blur. A dependency-free JavaScript component.
 
-![Blur Digits in a counter, share chart, currency converter and price display](https://raw.githubusercontent.com/minwookshin/blur-digits/main/media/preview.gif)
+![Blur Digits changing formats, counting up and down, tracing prices and converting currencies](https://raw.githubusercontent.com/minwookshin/blur-digits/main/media/preview.gif)
 
 ## Install
 
